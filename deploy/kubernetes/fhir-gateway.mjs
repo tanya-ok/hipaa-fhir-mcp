@@ -38,7 +38,7 @@ const authorizer = createPatientAuthorizer({
   grants: [
     {
       principal: research,
-      patients: ["synthetic-patient-1"],
+      patients: ["demo-001"],
       tools: ["get_patient", "search_observations", "get_medication_list"],
     },
   ],
@@ -116,6 +116,18 @@ const toolScopes = {
   get_patient: "fhir:read",
   search_observations: "fhir:read",
   get_medication_list: "fhir:read",
+  get_conditions: "fhir:read",
+  get_allergies: "fhir:read",
+  get_immunizations: "fhir:read",
+  get_encounters: "fhir:read",
+  get_patient_summary: "fhir:read",
+  find_patient: "fhir:read",
+  get_procedures: "fhir:read",
+  get_diagnostic_reports: "fhir:read",
+  get_lab_results: "fhir:read",
+  get_vital_signs: "fhir:read",
+  get_care_team: "fhir:read",
+  get_goals: "fhir:read",
 };
 async function checkRegisteredScopes() {
   const server = createFhirMcpServer(
