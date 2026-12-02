@@ -8,6 +8,10 @@ While the project is pre-1.0, breaking changes may occur in any minor release. S
 
 ## [Unreleased]
 
+### Changed
+
+- Kubernetes lab gateway and probe reach the issuer over HTTPS. `SVID_LAB_ISSUER` sets its address and `SVID_LAB_CA_FILE` the CA the probe trusts.
+
 ## [0.9.0] - 2026-11-28
 
 ### Added

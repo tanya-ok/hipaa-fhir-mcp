@@ -21,7 +21,9 @@ import {
 } from "./token-verifier.mjs";
 
 const resource = "https://fhir.security-lab.svc.cluster.local:8443/mcp";
-const issuer = "http://authz:8100";
+// Set by the lab deployment; TLS only, trusted through NODE_EXTRA_CA_CERTS.
+const issuer = process.env.SVID_LAB_ISSUER ?? "https://authz:8100";
+if (new URL(issuer).protocol !== "https:") throw new Error("issuer must use https");
 const research = "spiffe://example.org/agent/research";
 const config = ConfigSchema.parse({
   FHIR_BASE_URL: "https://synthetic.example.org/fhir",

@@ -44,7 +44,7 @@ The lab's authorization verifier resides in
 `mcp-svid-auth/deploy/kubernetes/token-verifier.mjs`. Its crypto tests reject
 wrong/multiple audiences, another peer, wrong issuer, expired/future/missing
 claims, altered headers, forged signatures, ambiguous keys and missing scope.
-The gateway fetches public JWKS only from the fixed local issuer and forwards no
+The gateway fetches public JWKS only from the lab issuer over TLS (`SVID_LAB_ISSUER`, default `https://authz:8100`) and forwards no
 incoming token upstream. It rechecks token/peer expiry before FHIR dispatch.
 
 ## Audit and failure behavior

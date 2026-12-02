@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import ssl
 import sys
 import tempfile
@@ -19,7 +20,11 @@ from mcp_svid_auth.agent_client import UrlPolicy, call_tool
 from mcp_svid_auth.authz import CLIENT_ASSERTION_TYPE
 from mcp_svid_auth.pinned_transport import PinnedTransport
 
-ISSUER = "http://authz:8100"
+ISSUER = os.environ.get("SVID_LAB_ISSUER", "https://authz:8100")
+if not ISSUER.startswith("https://"):
+    raise SystemExit("issuer must use https")
+# Lab CA for the issuer; system trust when unset. Verification stays on.
+ISSUER_TLS = ssl.create_default_context(cafile=os.environ.get("SVID_LAB_CA_FILE"))
 RESOURCE = "https://fhir.security-lab.svc.cluster.local:8443/mcp"
 POLICY = UrlPolicy(allow_http=True, allow_private=True)
 
@@ -34,6 +39,7 @@ def token(resource: str = RESOURCE, scope: str = "fhir:read") -> str:
         ISSUER + "/token",
         timeout=10,
         trust_env=False,
+        verify=ISSUER_TLS,
         data={
             "grant_type": "client_credentials",
             "client_assertion_type": CLIENT_ASSERTION_TYPE,
@@ -148,7 +154,7 @@ async def run(mode: str) -> dict[str, Any]:
             wrong = await client.post(
                 RESOURCE,
                 headers={
-                    "Authorization": "Bearer " + token("http://notes-a:8101/mcp", "notes:read")
+                    "Authorization": "Bearer " + token("https://notes-a:8101/mcp", "notes:read")
                 },
                 json=base,
             )
