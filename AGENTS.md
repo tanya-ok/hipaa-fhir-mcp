@@ -102,10 +102,16 @@ Agent branches (`agent/*`) are checked by `scripts/risk-tier.mjs --agent` in CI:
 
 - All committed artifacts (code, comments, commit messages, PR descriptions, docs) are in **English**.
 - Never use em dashes (U+2014) or en dashes (U+2013). Use a hyphen, comma, period, or new bullet.
-- Commits: `type(scope): Subject` where `type` is one of `feat fix docs ci chore refactor test sec perf`. Subject capitalized, no trailing period, ~50-72 chars.
+- Commits: `type(scope): Subject` where `type` is one of `feat fix docs ci chore refactor test security perf` (`security`, never `sec`). Subject capitalized, no trailing period, ~50-72 chars.
 - Branches: `feat/...`, `fix/...`, `docs/...`, `chore/...`. Never push directly to `main` - PR only.
 - Default to no comments. Add a comment only when the *why* is non-obvious (a hidden constraint, a workaround, a security invariant).
 - Do not add features beyond the task. Do not "improve" surrounding code in a bug-fix PR.
+
+## Model routing
+
+- Bulk mechanical work (reading many files, classification, summaries, first drafts) goes to a local model when one is available. Design decisions and the final review stay with the strongest available model and a human reviewer.
+- Optional local helpers, not required for contributors: `ask-local` (one local model call over files or stdin), `quorum` (several local models answer one design question, a chair summarizes), `pair` (an independent second reader for a brief). They are personal scripts of the maintainer and are not part of this repository. Without them, do the work directly.
+- Local model output is a draft: spot-check it against the source and never present it as verified.
 
 ## Definition of done
 
