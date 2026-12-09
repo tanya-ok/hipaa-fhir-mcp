@@ -55,7 +55,7 @@ The point is not to ship a compliant system. The point is to make the gap betwee
 
 The [shared Kubernetes lab](docs/kubernetes-lab.md) connects this server to `mcp-spiffe-bridge` and `mcp-svid-auth` using real SPIRE mTLS and OAuth. Audit output uses stderr, leaving stdout exclusively for stdio MCP messages.
 
-The [development plan](docs/development-plan.md) records the 2026-10-04 review, confirmed boundary gaps, and the next milestones.
+The [development plan](docs/development-plan.md) lists what is done and what comes next.
 
 ## HIPAA scope statement
 
@@ -163,8 +163,6 @@ Every invocation emits a structured audit record:
 ```
 
 `patient_id` is never written to any log. The audit record stores only an HMAC-SHA-256 of the id, computed with a server-side secret (`AUDIT_HMAC_KEY`). Plain SHA-256 would be reversible by enumeration if the id space were small or predictable; the keyed HMAC closes that gap. The hash is deterministic by design, which lets audit lines and KMS decrypt logs cross-reference the same patient via `kms:EncryptionContext`. Anyone with read access to the audit log can therefore count requests per patient, but cannot reverse to the plaintext id; the mitigation is access control on the log stream, not the hash.
-
-Implementation and local evidence: [quorum hardening](docs/quorum-hardening-2026-10-07.md).
 
 ## Validated response boundary
 
@@ -339,7 +337,7 @@ Claude Desktop's built-in Node runtime is 24.x. The manifest requires Node 26 or
 
 Reinstalling a bundle with the same id and version does not replace the installed files. Uninstall the extension first, then install the new bundle.
 
-Native installation was verified on 2026-10-13 on macOS: the extension connected with three tools, `get_patient` against the public SMART sandbox returned a synthetic patient, and the audit record contained only `patient_id_hmac`, with caller_identity `claude-desktop-local`. See the [bundle checks](docs/publication-readiness.md#desktop-bundle-checks).
+Native installation was verified on 2026-10-13 on macOS: the extension connected with three tools, `get_patient` against the public SMART sandbox returned a synthetic patient, and the audit record contained only `patient_id_hmac`, with caller_identity `claude-desktop-local`. See the [bundle checks](https://github.com/tanya-ok/hipaa-fhir-mcp/blob/main/docs/publication-readiness.md#desktop-bundle-checks).
 
 ### Option B: manual config (development)
 
