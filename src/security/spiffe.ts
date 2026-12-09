@@ -7,7 +7,7 @@
 //   2. Validate the SVID chain against the trust bundle served by the
 //      SPIRE Agent - trust bundles rotate, never pin the CA.
 //   3. Enforce that the SPIFFE ID of the caller matches an allowlist
-//      (e.g. `spiffe://rescue.internal/hipaa-fhir-mcp`).
+//      (e.g. `spiffe://example.org/hipaa-fhir-mcp`).
 //   4. SVIDs are intentionally short-lived - refresh on the interval
 //      recommended by the Workload API (minutes, not hours).
 //
