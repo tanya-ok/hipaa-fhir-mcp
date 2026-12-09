@@ -8,7 +8,10 @@ edit_uri = "edit/main/docs/"
 docs_dir = "docs"
 site_dir = "site"
 extra_css = ["assets/overview.css"]
-exclude_docs = "local-workspace-review.md"
+exclude_docs = """
+local-workspace-review.md
+publication-readiness.md
+"""
 nav = [
   { "Home" = "index.md" },
   { "Demo" = "demo.md" },
@@ -18,9 +21,7 @@ nav = [
   { "Threat model" = "threat-model.md" },
   { "Deploying inside a HIPAA program" = "deploy-inside-a-hipaa-program.md" },
   { "For maintainers" = [
-  { "Publication readiness" = "publication-readiness.md" },
   { "Development plan" = "development-plan.md" },
-  { "Hardening evidence" = "quorum-hardening-2026-10-07.md" },
   { "Security automation" = "security-automation.md" },
   { "Adding a tool" = "agents/adding-a-tool.md" },
 ] },
