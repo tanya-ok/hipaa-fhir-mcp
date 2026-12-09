@@ -3,7 +3,7 @@
   "name": "io.github.tanya-ok/hipaa-fhir-mcp",
   "title": "HIPAA FHIR MCP",
   "description": "Fifteen read-only FHIR R4 tools with per-patient grants and HMAC audit. Synthetic data only.",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "repository": {
     "url": "https://github.com/tanya-ok/hipaa-fhir-mcp",
     "source": "github"
@@ -12,8 +12,8 @@
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/tanya-ok/hipaa-fhir-mcp/releases/download/v0.8.0/hipaa-fhir-mcp-0.8.0.mcpb",
-      "fileSha256": "8bd5ee094d3e7f873abbe20af8b213e452ddc303901d50fb3fd188c8fa82ab6d",
+      "identifier": "https://github.com/tanya-ok/hipaa-fhir-mcp/releases/download/v0.9.0/hipaa-fhir-mcp-0.9.0.mcpb",
+      "fileSha256": "4d75d5b713474e6db1643e3d4c5575ae9e82b6cb5991693f740d5f8e0552e3f6",
       "transport": {
         "type": "stdio"
       },
