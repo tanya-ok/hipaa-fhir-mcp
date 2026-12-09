@@ -28,7 +28,7 @@ The gateway uses `createFhirMcpServer` from `src/mcp.ts` with a trusted caller
 provider backed by the bridge's async request context. Each invocation receives
 its own dependency configuration; concurrent callers cannot change a shared
 `CALLER_IDENTITY`. Client headers cannot supply caller identity. The existing
-three FHIR tools and their Zod input schemas are reused by both stdio and HTTP.
+fifteen FHIR tools and their Zod input schemas are reused by both stdio and HTTP.
 
 The FHIR adapter in this gateway is explicitly an offline synthetic fixture. It
 returns a minimal Patient, Observation and MedicationRequest. It does not use
