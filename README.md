@@ -388,7 +388,7 @@ claude mcp add hipaa-fhir-mcp \
   -- node /absolute/path/to/hipaa-fhir-mcp/dist/server.js
 ```
 
-The default scope is local to the current project. Add `-s user` to make it available in every project. `claude mcp list` shows whether the server connected; inside a session, `/mcp` lists its three tools.
+The default scope is local to the current project. Add `-s user` to make it available in every project. `claude mcp list` shows whether the server connected; inside a session, `/mcp` lists its fifteen tools.
 
 ## Install in Codex
 
