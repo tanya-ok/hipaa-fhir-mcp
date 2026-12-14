@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # ---- build stage -----------------------------------------------------------
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS build
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS build
 
 # Build needs dev dependencies (TypeScript, vitest) so NODE_ENV is explicit
 # here; some tools (npm, pnpm, third-party post-installs) read it to decide
@@ -30,7 +30,7 @@ RUN pnpm prune --prod
 
 
 # ---- runtime stage ---------------------------------------------------------
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runtime
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS runtime
 
 # Production defaults. The audit logger (src/audit/logger.ts) writes to stderr
 # unless AUDIT_LOG_FILE is set, so a log collector or sidecar can pick it up.
